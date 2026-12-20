@@ -1,7 +1,13 @@
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+
+import messengerWorkflow from "@/assets/messenger-workflow.png";
+import emailMarketingWorkflow from "@/assets/email-marketing-workflow.png";
+import leadQualificationWorkflow from "@/assets/lead-qualification-workflow.png";
+import socialMediaWorkflow from "@/assets/social-media-workflow.png";
 
 const featuredProjects = [
   {
