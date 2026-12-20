@@ -95,12 +95,27 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
           className="relative mx-auto mt-14 w-full max-w-[560px] lg:mx-0 lg:mt-0 lg:min-h-[540px] lg:justify-self-end"
         >
-          <span
+          <svg
             aria-hidden="true"
-            className="pointer-events-none absolute -right-4 top-0 lg:-top-6 z-0 select-none bg-gradient-to-br from-[#0284C7] via-[#38BDF8] to-[#BAE6FD] bg-clip-text font-sans text-[480px] font-extrabold leading-none text-transparent lg:text-[540px]"
+            viewBox="0 0 620 540"
+            className="pointer-events-none absolute -right-8 top-0 z-0 w-[600px] max-w-none select-none lg:-right-12 lg:w-[660px]"
           >
-            R
-          </span>
+            <defs>
+              <linearGradient id="hero-r" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#0284C7" />
+                <stop offset="45%" stopColor="#00A3FF" />
+                <stop offset="100%" stopColor="#BAE6FD" />
+              </linearGradient>
+            </defs>
+            <path
+              fill="url(#hero-r)"
+              d="M36 96 Q280 18 452 52 Q586 78 578 202 Q570 318 428 342 L584 540 L378 540 L238 356 L96 540 L8 540 L118 308 Q52 224 36 96 Z"
+            />
+            <path
+              fill="#ffffff"
+              d="M238 150 Q360 128 438 150 Q492 166 484 222 Q476 276 392 286 L238 286 Z"
+            />
+          </svg>
           <img
             src={rifatHero}
             alt="Rifat — AI Consultant and Creative Technologist"
