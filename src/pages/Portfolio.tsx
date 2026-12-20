@@ -4,16 +4,16 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import messengerWorkflow from "@/assets/messenger-workflow.png.asset.json";
-import emailMarketingWorkflow from "@/assets/email-marketing-workflow.png.asset.json";
-import leadQualificationWorkflow from "@/assets/lead-qualification-workflow.png.asset.json";
-import socialMediaWorkflow from "@/assets/social-media-workflow.png.asset.json";
+import messengerWorkflow from "@/assets/messenger-workflow.png";
+import emailMarketingWorkflow from "@/assets/email-marketing-workflow.png";
+import leadQualificationWorkflow from "@/assets/lead-qualification-workflow.png";
+import socialMediaWorkflow from "@/assets/social-media-workflow.png";
 
 const projects = [
   {
     num: "01",
     title: "AI Messenger Customer Support Automation",
-    workflowImage: messengerWorkflow.url,
+    workflowImage: messengerWorkflow,
     problem:
       "Businesses miss sales & leads because they can't reply instantly to Facebook messages.",
     solution:
