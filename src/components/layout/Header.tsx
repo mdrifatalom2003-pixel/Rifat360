@@ -1,17 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 const navItems = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "Blog", href: "#blog" },
+  { label: "Home", href: "#home", active: true },
+  { label: "About", href: "#about", active: false },
+  { label: "Services", href: "#services", active: false },
+  { label: "Portfolio", href: "#work", active: false },
+  { label: "Insights", href: "#blog", active: false },
+  { label: "Contact", href: "#contact", active: false },
 ];
 
 export function Header() {
@@ -19,92 +16,106 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/90 backdrop-blur-md shadow-soft"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 bg-white/85 backdrop-blur-md transition-shadow duration-300 ${
+        isScrolled ? "shadow-[0_8px_30px_rgba(2,132,199,0.10)]" : ""
       }`}
     >
-      <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a href="#home" className="text-xl font-heading font-semibold text-foreground">
-            Rifat<span className="text-primary">360</span>
-          </a>
+      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-6 lg:px-10">
+        <a href="#home" className="flex items-center gap-2.5" aria-label="Rifat360 home">
+          <svg viewBox="0 0 44 44" className="h-9 w-9" aria-hidden="true">
+            <defs>
+              <linearGradient id="rifat360-logo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#38BDF8" />
+                <stop offset="55%" stopColor="#00A3FF" />
+                <stop offset="100%" stopColor="#2563EB" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#rifat360-logo)" d="M7 38V6h14.5a10 10 0 0 1 4.6 18.8L37 38h-9.2l-9.3-11.4H15V38H7Zm8-18h6.2a4.6 4.6 0 0 0 0-9.2H15V20Z" />
+          </svg>
+          <span className="text-[22px] font-bold tracking-tight text-slate-950">
+            Rifat360
+          </span>
+        </a>
 
-          {/* Desktop Navigation - Centered */}
-          <nav className="hidden md:flex items-center justify-center flex-1">
-            <ul className="flex items-center gap-8">
-              {navItems.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <nav className="hidden items-center lg:flex" aria-label="Main">
+          <ul className="flex items-center gap-10">
+            {navItems.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  className={`relative pb-1.5 text-[15px] font-medium transition-colors ${
+                    item.active
+                      ? "text-[#00A3FF] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-[#00A3FF]"
+                      : "text-slate-800 hover:text-[#00A3FF]"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          {/* CTA + Theme Toggle */}
-          <div className="hidden md:flex items-center gap-3">
-            <ThemeToggle />
-            <Button variant="default" size="sm" asChild>
-              <a href="https://cal.com/rifat-alom-2003/30-min" target="_blank" rel="noopener noreferrer">Book a Call</a>
-            </Button>
-          </div>
+        <a
+          href="https://cal.com/rifat-alom-2003/30-min"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#00A3FF] to-[#38BDF8] px-6 py-2.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(0,163,255,0.35)] transition-transform hover:-translate-y-0.5 lg:inline-flex"
+        >
+          Let&apos;s Talk
+          <ArrowRight size={17} />
+        </a>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-foreground"
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+        <button
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="p-2 text-slate-950 lg:hidden"
+          aria-label="Toggle menu"
+        >
+          {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+        </button>
       </div>
 
-      {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          className="md:hidden bg-background border-t border-border"
+          className="border-t border-sky-100 bg-white lg:hidden"
         >
-          <nav className="container mx-auto px-6 py-6">
-            <ul className="flex flex-col gap-4">
+          <nav className="mx-auto max-w-[1280px] px-6 py-5" aria-label="Mobile">
+            <ul className="flex flex-col gap-1">
               {navItems.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block text-base font-medium text-foreground hover:text-primary transition-colors"
+                    className={`block rounded-lg px-3 py-2.5 text-base font-medium ${
+                      item.active ? "text-[#00A3FF]" : "text-slate-800"
+                    }`}
                   >
                     {item.label}
                   </a>
                 </li>
               ))}
-              <li className="pt-4 flex items-center gap-3">
-                <ThemeToggle />
-                <Button variant="default" className="flex-1" asChild>
-                  <a href="https://cal.com/rifat-alom-2003/30-min" target="_blank" rel="noopener noreferrer">Book a Call</a>
-                </Button>
+              <li className="pt-3">
+                <a
+                  href="https://cal.com/rifat-alom-2003/30-min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00A3FF] to-[#38BDF8] px-6 py-3 font-semibold text-white"
+                >
+                  Let&apos;s Talk
+                  <ArrowRight size={17} />
+                </a>
               </li>
             </ul>
           </nav>
