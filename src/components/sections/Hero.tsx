@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
-import rifatHero from "@/assets/rifat-hero.webp";
+import rifatHero from "@/assets/rifat-hero-ref.webp";
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 26 },
@@ -119,7 +119,7 @@ export function Hero() {
           <img
             src={rifatHero}
             alt="Rifat — AI Consultant and Creative Technologist"
-            className="relative z-10 mx-auto w-full max-w-[440px] drop-shadow-[0_24px_40px_rgba(2,32,71,0.18)] lg:absolute lg:bottom-0 lg:right-12 lg:w-[520px] lg:max-w-none"
+            className="relative z-10 mx-auto w-full max-w-[440px] drop-shadow-[0_24px_40px_rgba(2,32,71,0.18)] lg:absolute lg:bottom-0 lg:right-12 lg:w-[470px] lg:max-w-none"
           />
           <span
             aria-hidden="true"
