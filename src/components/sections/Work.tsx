@@ -1,10 +1,10 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
-import messengerWorkflow from "@/assets/messenger-workflow.png.asset.json";
-import emailMarketingWorkflow from "@/assets/email-marketing-workflow.png.asset.json";
-import leadQualificationWorkflow from "@/assets/lead-qualification-workflow.png.asset.json";
-import socialMediaWorkflow from "@/assets/social-media-workflow.png.asset.json";
+import messengerWorkflow from "@/assets/messenger-workflow.png";
+import emailMarketingWorkflow from "@/assets/email-marketing-workflow.png";
+import leadQualificationWorkflow from "@/assets/lead-qualification-workflow.png";
+import socialMediaWorkflow from "@/assets/social-media-workflow.png";
 
 const projects = [
   {
@@ -29,7 +29,7 @@ const projects = [
   {
     num: "02",
     title: "AI Messenger Customer Support Automation",
-    workflowImage: messengerWorkflow.url,
+    workflowImage: messengerWorkflow,
     problem: "Businesses miss sales & leads because they can't reply instantly to Facebook messages.",
     solution: "Developed an AI-powered Messenger chatbot that responds instantly and accurately.",
     workflow: [
@@ -48,7 +48,7 @@ const projects = [
   {
     num: "03",
     title: "AI Email Marketing Automation System",
-    workflowImage: emailMarketingWorkflow.url,
+    workflowImage: emailMarketingWorkflow,
     problem: "Sending personalized emails manually from lead lists is slow and error-prone.",
     solution: "Created an end-to-end email marketing automation that sends AI-personalized emails from Google Sheets.",
     workflow: [
@@ -68,7 +68,7 @@ const projects = [
   {
     num: "04",
     title: "AI Lead Qualification Agent",
-    workflowImage: leadQualificationWorkflow.url,
+    workflowImage: leadQualificationWorkflow,
     problem: "Businesses waste time on low-quality or unqualified leads.",
     solution: "Built an AI-powered lead qualification system that scores and categorizes leads automatically.",
     workflow: [
@@ -105,7 +105,7 @@ const projects = [
   {
     num: "06",
     title: "AI Social Media Post Generation System",
-    workflowImage: socialMediaWorkflow.url,
+    workflowImage: socialMediaWorkflow,
     problem: "Creating daily social media content is time-consuming for businesses.",
     solution: "Built an AI system that generates social media posts automatically based on structured inputs.",
     workflow: [
