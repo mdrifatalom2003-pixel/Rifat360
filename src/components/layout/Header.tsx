@@ -30,9 +30,9 @@ export function Header() {
         isScrolled ? "shadow-[0_8px_30px_rgba(2,132,199,0.10)]" : ""
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-6 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6 lg:px-10">
         <a href="#home" className="flex items-center gap-2.5" aria-label="Rifat360 home">
-          <svg viewBox="0 0 44 44" className="h-9 w-9" aria-hidden="true">
+          <svg viewBox="0 0 44 44" className="h-8 w-8" aria-hidden="true">
             <defs>
               <linearGradient id="rifat360-logo" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor="#38BDF8" />
@@ -42,13 +42,13 @@ export function Header() {
             </defs>
             <path fill="url(#rifat360-logo)" d="M7 38V6h14.5a10 10 0 0 1 4.6 18.8L37 38h-9.2l-9.3-11.4H15V38H7Zm8-18h6.2a4.6 4.6 0 0 0 0-9.2H15V20Z" />
           </svg>
-          <span className="text-[22px] font-bold tracking-tight text-slate-950">
+          <span className="text-[20px] font-bold tracking-tight text-slate-950">
             Rifat360
           </span>
         </a>
 
         <nav className="hidden items-center lg:flex" aria-label="Main">
-          <ul className="flex items-center gap-10">
+          <ul className="flex items-center gap-9">
             {navItems.map((item) => (
               <li key={item.label}>
                 <a
@@ -70,7 +70,7 @@ export function Header() {
           href="https://cal.com/rifat-alom-2003/30-min"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#00A3FF] to-[#38BDF8] px-6 py-2.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(0,163,255,0.35)] transition-transform hover:-translate-y-0.5 lg:inline-flex"
+          className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#00A3FF] to-[#38BDF8] px-5 py-2 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(0,163,255,0.35)] transition-transform hover:-translate-y-0.5 lg:inline-flex"
         >
           Let&apos;s Talk
           <ArrowRight size={17} />

@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import rifatHero from "@/assets/rifat-hero.webp";
-import logoMark from "@/assets/rifat360-logo.webp";
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 26 },
@@ -33,9 +32,9 @@ export function Hero() {
         <span className="block h-44 w-px bg-gradient-to-b from-[#00A3FF]/70 to-transparent" />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1280px] items-center gap-10 px-6 pb-12 pt-[112px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-4 lg:px-10 lg:pb-4 lg:pt-[104px]">
+      <div className="relative mx-auto grid max-w-[1280px] items-end gap-10 px-6 pb-0 pt-[100px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-4 lg:px-10 lg:pt-[92px]">
         {/* Left copy */}
-        <div className="relative z-10 max-w-[620px]">
+        <div className="relative z-10 max-w-[600px] pb-14 lg:pb-20">
           <motion.span
             {...fadeUp(0)}
             className="inline-flex items-center gap-2 rounded-full border border-sky-100 bg-sky-50/70 px-4 py-1.5 text-[13px] font-medium text-slate-700"
@@ -46,7 +45,7 @@ export function Hero() {
 
           <motion.h1
             {...fadeUp(0.08)}
-            className="mt-6 font-['Playfair_Display',Georgia,serif] text-[52px] font-semibold leading-[1.06] tracking-[-0.01em] sm:text-[68px] lg:text-[72px]"
+            className="mt-6 font-['Playfair_Display',Georgia,serif] text-[48px] font-medium leading-[1.06] tracking-[-0.01em] sm:text-[60px] lg:text-[66px]"
           >
             I Turn Ideas
             <br />
@@ -94,22 +93,22 @@ export function Hero() {
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-          className="relative mx-auto mt-14 w-full max-w-[600px] lg:mx-0 lg:mt-0 lg:justify-self-end"
+          className="relative mx-auto mt-14 w-full max-w-[560px] lg:mx-0 lg:mt-0 lg:min-h-[540px] lg:justify-self-end"
         >
-          <img
-            src={logoMark}
-            alt=""
+          <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-8 top-1/2 z-0 w-[440px] max-w-none -translate-y-[54%] select-none mix-blend-multiply [mask-image:radial-gradient(ellipse_at_center,black_52%,transparent_76%)] sm:w-[620px] lg:-right-12"
-          />
+            className="pointer-events-none absolute -right-4 top-0 lg:-top-6 z-0 select-none bg-gradient-to-br from-[#0284C7] via-[#38BDF8] to-[#BAE6FD] bg-clip-text font-sans text-[480px] font-extrabold leading-none text-transparent lg:text-[540px]"
+          >
+            R
+          </span>
           <img
             src={rifatHero}
             alt="Rifat — AI Consultant and Creative Technologist"
-            className="relative z-10 mx-auto w-full max-w-[440px] drop-shadow-[0_24px_40px_rgba(2,32,71,0.18)]"
+            className="relative z-10 mx-auto w-full max-w-[440px] drop-shadow-[0_24px_40px_rgba(2,32,71,0.18)] lg:absolute lg:bottom-0 lg:right-12 lg:w-[520px] lg:max-w-none"
           />
           <span
             aria-hidden="true"
-            className="absolute right-1 top-[40%] z-20 -rotate-6 font-['Great_Vibes',cursive] text-5xl text-white drop-shadow-[0_2px_10px_rgba(2,32,71,0.45)] sm:text-6xl"
+            className="absolute right-0 top-[46%] lg:top-[44%] z-20 -rotate-6 font-['Great_Vibes',cursive] text-5xl text-slate-900 sm:text-6xl"
           >
             Rifat
           </span>
