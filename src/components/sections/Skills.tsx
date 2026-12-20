@@ -50,7 +50,7 @@ export function Skills() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="skills" className="py-24 md:py-32 bg-secondary/30">
+    <section id="skills" className="py-14 md:py-20">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           <motion.div
@@ -58,12 +58,12 @@ export function Skills() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
             <span className="text-sm font-medium text-primary uppercase tracking-wider">
               Expertise
             </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mt-4 mb-6">
+            <h2 className="section-title font-heading text-foreground mt-4 mb-6">
               Problems I Solve for Service Businesses
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -78,13 +78,13 @@ export function Skills() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-                className="bg-card rounded-2xl p-8 shadow-soft border-t-[3px] border-t-primary hover:shadow-elevated transition-all duration-300"
+                className="premium-card p-7"
               >
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                     <card.icon className="w-6 h-6 text-primary" />
                   </div>
-                  <h3 className="text-xl font-body font-bold text-foreground">
+                  <h3 className="text-2xl font-heading font-normal text-foreground">
                     {card.title}
                   </h3>
                 </div>
@@ -103,23 +103,6 @@ export function Skills() {
             ))}
           </div>
 
-          {/* Result Strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="mt-10 rounded-2xl bg-primary/10 border border-primary/20 px-8 py-5 text-center"
-          >
-            <p className="text-base md:text-lg font-medium text-foreground flex items-center justify-center gap-2 flex-wrap">
-              <BarChart3 className="w-5 h-5 text-primary" />
-              <span>Average client results:</span>
-              <span className="text-primary font-bold">3x more leads</span>
-              <span className="text-muted-foreground">•</span>
-              <span className="text-primary font-bold">25hrs saved/week</span>
-              <span className="text-muted-foreground">•</span>
-              <span className="text-primary font-bold">0–10 sec response time</span>
-            </p>
-          </motion.div>
         </div>
       </div>
     </section>

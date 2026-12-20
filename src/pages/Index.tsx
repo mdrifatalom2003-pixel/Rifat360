@@ -7,6 +7,7 @@ import { Services } from "@/components/sections/Services";
 import { Work } from "@/components/sections/Work";
 import { Reviews } from "@/components/sections/Reviews";
 import { Blog } from "@/components/sections/Blog";
+import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { CTA } from "@/components/sections/CTA";
 
 const Index = () => {
@@ -15,10 +16,13 @@ const Index = () => {
       <Header />
       <main>
         <Hero />
-        <About />
-        <Skills />
-        <Services />
+        <div className="site-container grid md:grid-cols-[1.15fr_1fr] gap-10 py-12 md:py-16">
+          <About />
+          <Services />
+        </div>
+        <FeaturedProjects />
         <Work />
+        <Skills />
         <Reviews />
         <Blog />
         <CTA />

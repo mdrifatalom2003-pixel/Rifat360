@@ -1,109 +1,19 @@
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import introVideo from "@/assets/rifat-intro.mp4.asset.json";
 import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import rifatPhoto from "@/assets/rifat-photo.jpg";
-
 export function Hero() {
-  return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center justify-center pt-32 pb-20 overflow-hidden bg-gradient-to-b from-muted/50 via-muted/20 to-background"
-    >
-      {/* Enhanced background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.12] via-primary/[0.05] to-transparent pointer-events-none" />
-      
-      {/* Decorative elements with better visibility */}
-      <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-accent/15 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        {/* Badge - Full width centered */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="flex justify-center mb-12"
-        >
-          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-muted/80 text-primary text-sm font-medium border border-primary/30 backdrop-blur-sm shadow-lg">
-            <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            Open to Strategic Collaborations
-          </span>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-[55fr_45fr] gap-12 lg:gap-16">
-          {/* Left Content */}
-          <div className="text-center lg:text-left">
-
-            {/* Headline - Optically centered with controlled line breaks */}
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-heading font-normal leading-[1.2] tracking-tight text-foreground mb-8 lg:text-left"
-            >
-              <span className="block">AI Automation Systems</span>
-              <span className="block">That Replace Manual Work</span>
-              <span className="block text-muted-foreground mt-3">for Local & Service Businesses</span>
-            </motion.h1>
-
-            {/* Subheadline */}
-            <motion.p
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-              className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 mb-12 font-body leading-relaxed lg:text-left"
-            >
-              I help local &amp; service-based businesses save time and reduce manual work by building AI-powered automations and AI agents
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3, ease: "easeOut" }}
-              className="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-4"
-            >
-              <Button variant="hero" size="lg" asChild>
-                <a href="#contact" className="flex items-center gap-2">
-                  Book a Free Consultation
-                  <ArrowRight size={18} />
-                </a>
-              </Button>
-              <Button variant="heroOutline" size="lg" asChild>
-                <a href="#work" className="flex items-center gap-2">
-                  <Play size={16} />
-                  View My Work
-                </a>
-              </Button>
-            </motion.div>
-          </div>
-
-          {/* Right Content - Photo aligned to text block */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            className="relative flex justify-center lg:justify-end self-stretch items-center"
-          >
-            <div className="relative w-full max-w-[360px] h-full min-h-[320px] lg:min-h-0">
-              {/* Glow effect behind image */}
-              <div className="absolute -inset-4 bg-primary/20 rounded-3xl blur-2xl" />
-              
-              {/* Image container - stretches to match left column height */}
-              <div className="relative w-full h-full rounded-2xl overflow-hidden border border-border/30 shadow-2xl">
-                <img
-                  src={rifatPhoto}
-                  alt="Rifat - AI Automation & Consulting Expert"
-                  className="w-full h-full object-cover object-center"
-                />
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/30 via-transparent to-transparent" />
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-      </div>
-    </section>
-  );
+ return <section id="home" className="hero-section relative overflow-hidden pt-28 md:pt-32"><div className="site-container grid md:grid-cols-[1fr_1fr] items-center gap-8 md:gap-5">
+ <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.65}} className="relative z-10 py-6 md:py-14">
+ <span className="inline-flex items-center gap-2 rounded-full bg-secondary px-3.5 py-1.5 text-xs font-medium mb-6"><span className="w-2 h-2 bg-primary rounded-full"/>AI Consultant</span>
+ <h1 className="text-[clamp(2.8rem,5.4vw,4.9rem)] leading-[1.05] tracking-[-.045em] font-normal mb-7">I Turn Ideas into<br/><em className="text-primary">Intelligent</em><br/>Solutions.</h1>
+ <p className="text-sm md:text-base leading-relaxed max-w-sm text-foreground/80 mb-8">AI Automation, Voice Agents &amp; Creative Technology. Let's build what's next, together.</p>
+ <div className="flex flex-wrap items-center gap-5"><Button className="rounded-full px-6" asChild><Link to="/#work">Explore My Work <ArrowRight/></Link></Button><Dialog><DialogTrigger asChild><button className="inline-flex items-center gap-2.5 text-xs"><span className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/60 text-primary"><Play size={15}/></span>Watch Intro</button></DialogTrigger><DialogContent className="max-w-lg rounded-2xl w-[calc(100%-2rem)]"><DialogTitle>Rifat360 Intro</DialogTitle><DialogDescription>Your introduction video.</DialogDescription><video aria-label="Rifat360 introduction video" src={introVideo.url} controls playsInline autoPlay className="max-h-[70vh] w-full rounded-xl object-contain"/></DialogContent></Dialog></div>
+ </motion.div>
+ <motion.div initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.15}} className="hero-portrait relative h-[390px] md:h-[535px] flex items-end justify-center">
+ <div className="hero-diagonal" aria-hidden="true"/><div className="hero-letter" aria-hidden="true">R</div><div className="portrait-frame"><img src={rifatPhoto} alt="Rifat Alom — AI Consultant and Creative Technologist" className="w-full h-full object-cover object-top" fetchPriority="high"/></div><span className="hero-signature" aria-hidden="true">Rifat</span>
+ </motion.div></div></section>;
 }

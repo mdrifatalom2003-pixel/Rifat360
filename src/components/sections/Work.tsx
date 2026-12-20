@@ -9,25 +9,6 @@ import socialMediaWorkflow from "@/assets/social-media-workflow.png.asset.json";
 const projects = [
   {
     num: "01",
-    title: "AI Dental Receptionist & Appointment Automation",
-    problem: "Dental clinics lose potential patients because inquiries go unanswered during busy treatment hours and after business hours.",
-    solution: "Implemented a 24/7 AI Voice Receptionist that answers patient questions, checks availability, books appointments, and manages scheduling automatically.",
-    workflow: [
-      "Patient clicks website voice widget",
-      "AI receptionist answers inquiry",
-      "System checks Google Calendar availability",
-      "Appointment is booked automatically",
-      "Clinic receives instant notification",
-    ],
-    tools: ["Vapi", "ElevenLabs", "OpenAI", "n8n", "Google Calendar", "Google Sheets"],
-    impact: [
-      "24/7 patient response coverage",
-      "More appointment opportunities captured",
-      "Reduced reception workload",
-    ],
-  },
-  {
-    num: "02",
     title: "AI Messenger Customer Support Automation",
     workflowImage: messengerWorkflow.url,
     problem: "Businesses miss sales & leads because they can't reply instantly to Facebook messages.",
@@ -46,7 +27,7 @@ const projects = [
     ],
   },
   {
-    num: "03",
+    num: "02",
     title: "AI Email Marketing Automation System",
     workflowImage: emailMarketingWorkflow.url,
     problem: "Sending personalized emails manually from lead lists is slow and error-prone.",
@@ -66,7 +47,7 @@ const projects = [
     ],
   },
   {
-    num: "04",
+    num: "03",
     title: "AI Lead Qualification Agent",
     workflowImage: leadQualificationWorkflow.url,
     problem: "Businesses waste time on low-quality or unqualified leads.",
@@ -86,7 +67,7 @@ const projects = [
     ],
   },
   {
-    num: "05",
+    num: "04",
     title: "AI-Powered Gmail Labeling System",
     problem: "Business owners receive dozens of emails daily and manually sorting them wastes time.",
     solution: "Built an AI-based Gmail automation that automatically reads incoming emails and applies labels based on content intent.",
@@ -103,7 +84,7 @@ const projects = [
     ],
   },
   {
-    num: "06",
+    num: "05",
     title: "AI Social Media Post Generation System",
     workflowImage: socialMediaWorkflow.url,
     problem: "Creating daily social media content is time-consuming for businesses.",
@@ -124,54 +105,9 @@ const projects = [
 ];
 
 const caseStudies = [
-  {
-    title: "Dental Clinic AI Receptionist",
-    category: "AI Automation",
-    role: "AI System Architecture & Automation Development",
-    problem: "The clinic was missing patient inquiries outside business hours and during busy treatment periods, resulting in lost appointment opportunities and increased pressure on reception staff.",
-    solution: "Implemented a fully managed AI Voice Receptionist integrated with the clinic website, phone number and Google Calendar to automate patient communication, appointment management and captures patient information automatically.",
-    results: [
-      { metric: "24/7", label: "Patient Inquiry Coverage" },
-      { metric: "Instant", label: "Appointment Booking & Availability Checks" },
-      { metric: "80%+", label: "Reduction in Manual Scheduling Tasks & reception workload" },
-    ],
-  },
-  {
-    title: "HVAC Service Automation",
-    category: "AI Automation",
-    role: "Automation architecture & AI system design",
-    problem: "Manual lead handling causing 40% of inquiries to fall through the cracks.",
-    solution: "Implemented automated lead capture, qualification, and follow-up system integrated with their CRM.",
-    results: [
-      { metric: "95%", label: "Lead Response Rate" },
-      { metric: "3x", label: "Booking Increase" },
-      { metric: "25hrs", label: "Saved Weekly" },
-    ],
-  },
-  {
-    title: "Plumbing Company SEO Overhaul",
-    category: "SEO Strategy",
-    role: "Automation architecture & AI system design",
-    problem: "Zero online visibility in a competitive local market.",
-    solution: "Complete local SEO strategy including Google Business optimization, content system, and technical improvements.",
-    results: [
-      { metric: "#1", label: "Google Rankings" },
-      { metric: "400%", label: "Organic Traffic" },
-      { metric: "2x", label: "Monthly Leads" },
-    ],
-  },
-  {
-    title: "Fitness Studio AI Integration",
-    category: "AI Consulting",
-    role: "Automation architecture & AI system design",
-    problem: "Staff overwhelmed with scheduling, reminders, and member communication.",
-    solution: "AI-powered member communication system with smart scheduling and automated retention campaigns.",
-    results: [
-      { metric: "60%", label: "Admin Time Saved" },
-      { metric: "35%", label: "Member Retention" },
-      { metric: "0", label: "Missed Appointments" },
-    ],
-  },
+ {title:"HVAC Service Automation",problem:"Manual lead handling leaves inquiries unanswered and bookings untracked.",solution:"Automated lead capture, qualification and follow-ups connected to a CRM.",results:[{metric:"95%",label:"Lead response rate"},{metric:"3x",label:"Bookings"},{metric:"25hrs",label:"Saved weekly"}]},
+ {title:"Dental Clinic AI Receptionist",problem:"Patient inquiries arrive outside clinic hours while reception staff are busy.",solution:"A proposed AI voice receptionist for patient questions, availability and appointment scheduling.",results:[{metric:"—",label:"Inquiry coverage"},{metric:"—",label:"Appointments booked"},{metric:"—",label:"Reception time saved"}]},
+ {title:"Local Service Business Lead Automation",problem:"Leads arrive across different channels without a consistent follow-up process.",solution:"Centralized lead capture, AI qualification and automated notifications for the sales team.",results:[{metric:"—",label:"Qualified leads"},{metric:"—",label:"Response time"},{metric:"—",label:"Hours saved"}]},
 ];
 
 export function Work() {
@@ -180,7 +116,7 @@ export function Work() {
   const [activeTab, setActiveTab] = useState<"projects" | "cases">("projects");
 
   return (
-    <section id="work" className="py-24 md:py-32 bg-secondary/30">
+    <section id="work" className="py-14 md:py-16 bg-secondary/25">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           <motion.div
@@ -191,19 +127,20 @@ export function Work() {
             className="text-center mb-12"
           >
             <span className="text-sm font-medium text-primary uppercase tracking-wider">
-              Work
+              Portfolio
             </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mt-4 mb-6">
-              Real Results, Real Businesses
+            <h2 className="section-title font-heading text-foreground mt-4 mb-6">
+              Systems That <em className="text-primary">Make a Difference</em>
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
-              Case studies from service businesses that transformed their operations and growth.
+              Practice projects, personal builds and illustrative case studies.
             </p>
 
-            <div className="inline-flex rounded-xl bg-muted p-1.5 gap-1">
+            <div role="tablist" aria-label="Portfolio categories" className="inline-flex rounded-full bg-muted p-1.5 gap-1">
               <button
+                role="tab" aria-selected={activeTab === "projects"}
                 onClick={() => setActiveTab("projects")}
-                className={`relative px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
+                className={`relative px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
                   activeTab === "projects"
                     ? "bg-primary text-primary-foreground shadow-md"
                     : "text-muted-foreground hover:text-foreground"
@@ -212,8 +149,9 @@ export function Work() {
                 Projects
               </button>
               <button
+                role="tab" aria-selected={activeTab === "cases"}
                 onClick={() => setActiveTab("cases")}
-                className={`relative px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
+                className={`relative px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
                   activeTab === "cases"
                     ? "bg-primary text-primary-foreground shadow-md"
                     : "text-muted-foreground hover:text-foreground"
@@ -231,14 +169,14 @@ export function Work() {
             transition={{ duration: 0.35 }}
           >
             {activeTab === "projects" ? (
-              <div className="space-y-6">
+              <div className="grid lg:grid-cols-2 gap-6">
                 {projects.map((project, index) => (
                   <motion.div
                     key={project.num}
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="bg-card rounded-2xl p-8 md:p-10 shadow-soft hover:shadow-elevated transition-all duration-300 border-t-[3px] border-t-primary"
+                    className="premium-card p-6 md:p-7"
                   >
                     {/* Header */}
                     <div className="flex items-start justify-between mb-6">
@@ -253,6 +191,7 @@ export function Work() {
                       <ArrowUpRight className="w-5 h-5 text-muted-foreground shrink-0 mt-1" />
                     </div>
 
+                    <p className="text-[10px] uppercase tracking-wider text-muted-foreground mb-4">Practice / Personal Build</p>
                     {/* Workflow cover image */}
                     {project.workflowImage && (
                       <div className="mb-6 rounded-xl border border-primary/20 bg-secondary/40 overflow-hidden">
@@ -332,28 +271,25 @@ export function Work() {
                     initial={{ opacity: 0, y: 30 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.5, delay: 0.1 + index * 0.15 }}
-                    className="bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-elevated transition-all duration-300"
+                    className="premium-card overflow-hidden"
                   >
-                    <div className="p-8 md:p-10">
+                    <div className="p-6 md:p-8">
                       <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
                         <span className="text-sm font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
-                          {project.category}
+                          Client results · Demo data
                         </span>
                         <ArrowUpRight className="w-5 h-5 text-muted-foreground" />
                       </div>
-                      <p className="text-xs text-muted-foreground mb-4">
-                        <span className="font-medium">My role:</span> {project.role}
-                      </p>
                       <h3 className="text-2xl md:text-3xl font-heading text-foreground mb-6">
                         {project.title}
                       </h3>
                       <div className="grid md:grid-cols-3 gap-6 mb-8">
                         <div>
-                          <h4 className="text-sm font-medium text-primary mb-2">Problem</h4>
+                          <h4 className="text-sm font-medium text-primary mb-2">Before</h4>
                           <p className="text-muted-foreground font-body text-sm">{project.problem}</p>
                         </div>
                         <div>
-                          <h4 className="text-sm font-medium text-primary mb-2">Solution</h4>
+                          <h4 className="text-sm font-medium text-primary mb-2">What I Built</h4>
                           <p className="text-muted-foreground font-body text-sm">{project.solution}</p>
                         </div>
                         <div>
@@ -361,7 +297,7 @@ export function Work() {
                           <div className="space-y-2">
                             {project.results.map((result) => (
                               <div key={result.label} className="flex items-center gap-2">
-                                <span className="text-lg font-heading text-foreground">{result.metric}</span>
+                                <span className="text-3xl font-heading text-primary">{result.metric}</span>
                                 <span className="text-xs text-muted-foreground">{result.label}</span>
                               </div>
                             ))}

@@ -35,7 +35,7 @@ export function Blog() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="blog" className="py-24 md:py-32 bg-secondary/30">
+    <section id="blog" className="py-14 md:py-16">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
@@ -44,12 +44,12 @@ export function Blog() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
             <span className="text-sm font-medium text-primary uppercase tracking-wider">
-              Blog
+              Insights
             </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mt-4 mb-6">
+            <h2 className="section-title font-heading text-foreground mt-4 mb-6">
               Insights & Resources
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -65,7 +65,7 @@ export function Blog() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-                className="bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-elevated transition-all duration-300 group"
+                className="premium-card overflow-hidden group"
               >
                 <Link to={`/blog/${post.slug}`}>
                   {/* Image placeholder */}
@@ -88,7 +88,7 @@ export function Blog() {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-lg font-heading text-foreground mb-3 group-hover:text-primary transition-colors">
+                    <h3 className="text-xl font-heading text-foreground mb-3 group-hover:text-primary transition-colors">
                       {post.title}
                     </h3>
 
