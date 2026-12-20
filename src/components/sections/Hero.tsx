@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
-import rifatHero from "@/assets/rifat-hero-ref.webp";
+import rifatHero from "@/assets/rifat-hero.webp";
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 26 },
@@ -21,6 +21,8 @@ export function Hero() {
         preserveAspectRatio="none"
         viewBox="0 0 1440 760"
       >
+        <polygon points="980,0 1180,0 620,760 380,760" fill="#E0F2FE" opacity="0.55" />
+        <polygon points="0,560 240,760 0,760" fill="#E0F2FE" opacity="0.6" />
         <line x1="90" y1="760" x2="430" y2="90" stroke="#E0F2FE" strokeWidth="1.5" />
         <line x1="1330" y1="760" x2="1010" y2="120" stroke="#E0F2FE" strokeWidth="1.5" />
         <line x1="0" y1="700" x2="1440" y2="700" stroke="#E7F3FB" strokeWidth="1.5" />
@@ -32,12 +34,12 @@ export function Hero() {
         <span className="block h-44 w-px bg-gradient-to-b from-[#00A3FF]/70 to-transparent" />
       </div>
 
-      <div className="relative mx-auto grid max-w-[1280px] items-end gap-10 px-6 pb-0 pt-[100px] lg:grid-cols-[1.02fr_0.98fr] lg:gap-4 lg:px-10 lg:pt-[92px]">
+      <div className="relative mx-auto grid max-w-[1280px] items-stretch gap-10 px-6 pb-0 pt-[100px] lg:min-h-[720px] lg:grid-cols-2 lg:gap-0 lg:px-10 lg:pt-16">
         {/* Left copy */}
-        <div className="relative z-10 max-w-[600px] pb-14 lg:pb-20">
+        <div className="relative z-10 flex max-w-[600px] flex-col justify-center pb-14 lg:py-16 lg:pb-16">
           <motion.span
             {...fadeUp(0)}
-            className="inline-flex items-center gap-2 rounded-full border border-sky-100 bg-sky-50/70 px-4 py-1.5 text-[13px] font-medium text-slate-700"
+            className="inline-flex items-center gap-2 self-start rounded-full border border-sky-100 bg-sky-50/70 px-4 py-1.5 text-[13px] font-medium text-slate-700"
           >
             <span className="h-2 w-2 rounded-full bg-[#00A3FF]" />
             AI Consultant
@@ -45,7 +47,7 @@ export function Hero() {
 
           <motion.h1
             {...fadeUp(0.08)}
-            className="mt-6 font-['Playfair_Display',Georgia,serif] text-[48px] font-medium leading-[1.06] tracking-[-0.01em] sm:text-[60px] lg:text-[66px]"
+            className="mt-6 font-['Playfair_Display',Georgia,serif] text-[48px] font-medium leading-[1.06] tracking-[-0.01em] sm:text-[60px] lg:text-[76px]"
           >
             I Turn Ideas
             <br />
@@ -93,12 +95,12 @@ export function Hero() {
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-          className="relative mx-auto mt-14 w-full max-w-[560px] lg:mx-0 lg:mt-0 lg:min-h-[540px] lg:justify-self-end"
+          className="relative mx-auto mt-14 w-full max-w-[560px] lg:mx-0 lg:mt-0 lg:min-h-full lg:max-w-none lg:justify-self-stretch"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 620 540"
-            className="pointer-events-none absolute -right-8 top-0 z-0 w-[600px] max-w-none select-none lg:-right-12 lg:w-[660px]"
+            className="pointer-events-none absolute -right-8 top-0 z-0 w-[600px] max-w-none select-none lg:right-0 lg:top-24 lg:w-[590px]"
           >
             <defs>
               <linearGradient id="hero-r" x1="0" y1="0" x2="1" y2="1">
@@ -119,7 +121,7 @@ export function Hero() {
           <img
             src={rifatHero}
             alt="Rifat — AI Consultant and Creative Technologist"
-            className="relative z-10 mx-auto w-full max-w-[440px] drop-shadow-[0_24px_40px_rgba(2,32,71,0.18)] lg:absolute lg:bottom-0 lg:right-12 lg:w-[470px] lg:max-w-none"
+            className="relative z-10 mx-auto w-full max-w-[440px] drop-shadow-[0_24px_40px_rgba(2,32,71,0.18)] lg:absolute lg:bottom-0 lg:right-4 lg:w-[540px] lg:max-w-none"
           />
           <span
             aria-hidden="true"
