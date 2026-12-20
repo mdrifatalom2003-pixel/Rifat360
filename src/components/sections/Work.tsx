@@ -1,382 +1,167 @@
 import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+
 import messengerWorkflow from "@/assets/messenger-workflow.png";
 import emailMarketingWorkflow from "@/assets/email-marketing-workflow.png";
 import leadQualificationWorkflow from "@/assets/lead-qualification-workflow.png";
 import socialMediaWorkflow from "@/assets/social-media-workflow.png";
 
-const projects = [
+const featuredProjects = [
   {
-    num: "01",
-    title: "AI Dental Receptionist & Appointment Automation",
-    problem: "Dental clinics lose potential patients because inquiries go unanswered during busy treatment hours and after business hours.",
-    solution: "Implemented a 24/7 AI Voice Receptionist that answers patient questions, checks availability, books appointments, and manages scheduling automatically.",
-    workflow: [
-      "Patient clicks website voice widget",
-      "AI receptionist answers inquiry",
-      "System checks Google Calendar availability",
-      "Appointment is booked automatically",
-      "Clinic receives instant notification",
-    ],
-    tools: ["Vapi", "ElevenLabs", "OpenAI", "n8n", "Google Calendar", "Google Sheets"],
-    impact: [
-      "24/7 patient response coverage",
-      "More appointment opportunities captured",
-      "Reduced reception workload",
-    ],
+    title: "AI Voice Receptionist",
+    subtitle: "Smart call handling with AI",
+    theme: "voice",
   },
   {
-    num: "02",
-    title: "AI Messenger Customer Support Automation",
-    workflowImage: messengerWorkflow,
-    problem: "Businesses miss sales & leads because they can't reply instantly to Facebook messages.",
-    solution: "Developed an AI-powered Messenger chatbot that responds instantly and accurately.",
-    workflow: [
-      "Facebook Messenger webhook receives message",
-      "AI Agent generates reply",
-      "Custom JavaScript validates JSON response",
-      "Message sent via Facebook Graph API",
-    ],
-    tools: ["n8n", "Webhooks", "Google Gemini AI Agent", "Facebook Graph API", "JavaScript"],
-    impact: [
-      "Instant replies 24/7",
-      "Higher lead conversion",
-      "No human intervention required",
-    ],
+    title: "AI Content Creation",
+    subtitle: "Next-gen content pipeline",
+    theme: "content",
   },
   {
-    num: "03",
-    title: "AI Email Marketing Automation System",
-    workflowImage: emailMarketingWorkflow,
-    problem: "Sending personalized emails manually from lead lists is slow and error-prone.",
-    solution: "Created an end-to-end email marketing automation that sends AI-personalized emails from Google Sheets.",
-    workflow: [
-      "Leads fetched from Google Sheets",
-      "Filter & limit logic applied",
-      "AI Agent generates personalized email content",
-      "Emails sent automatically via Gmail",
-      "Sheet updated to avoid duplicates",
-    ],
-    tools: ["n8n", "Google Sheets", "Gmail API", "Google Gemini AI Agent"],
-    impact: [
-      "Fully automated outreach",
-      "Consistent follow-ups",
-      "Scalable email campaigns",
-    ],
-  },
-  {
-    num: "04",
-    title: "AI Lead Qualification Agent",
-    workflowImage: leadQualificationWorkflow,
-    problem: "Businesses waste time on low-quality or unqualified leads.",
-    solution: "Built an AI-powered lead qualification system that scores and categorizes leads automatically.",
-    workflow: [
-      "New lead added to Google Sheets",
-      "AI Agent analyzes lead data",
-      "Structured output generated (Qualified / Not Qualified)",
-      "Qualified leads saved to Notion CRM",
-      "Notifications sent via Telegram & Email",
-    ],
-    tools: ["n8n", "Google Sheets", "Google Gemini Chat Model", "Notion API", "Telegram API"],
-    impact: [
-      "Sales team focuses only on high-quality leads",
-      "Faster decision-making",
-      "Improved conversion rate",
-    ],
-  },
-  {
-    num: "05",
-    title: "AI-Powered Gmail Labeling System",
-    problem: "Business owners receive dozens of emails daily and manually sorting them wastes time.",
-    solution: "Built an AI-based Gmail automation that automatically reads incoming emails and applies labels based on content intent.",
-    workflow: [
-      "Gmail Trigger detects new emails",
-      "AI Text Classifier (Google Gemini) analyzes email content",
-      "Emails are labeled automatically (Priority / Sponsorship / General)",
-    ],
-    tools: ["n8n", "Gmail API", "Google Gemini Chat Model"],
-    impact: [
-      "Inbox stays organized automatically",
-      "Saves 1–2 hours daily",
-      "Faster response to important emails",
-    ],
-  },
-  {
-    num: "06",
-    title: "AI Social Media Post Generation System",
-    workflowImage: socialMediaWorkflow,
-    problem: "Creating daily social media content is time-consuming for businesses.",
-    solution: "Built an AI system that generates social media posts automatically based on structured inputs.",
-    workflow: [
-      "Data pulled from Google Sheets",
-      "AI Agent generates post content",
-      "Content sent to publishing API",
-      "Sheet updated after posting",
-    ],
-    tools: ["n8n", "Google Sheets", "Google Gemini AI Agent", "APIs"],
-    impact: [
-      "Saves hours of content creation time",
-      "Consistent posting",
-      "Scalable content workflow",
-    ],
+    title: "AI Automation Suite",
+    subtitle: "Automate. Scale. Grow.",
+    theme: "suite",
   },
 ];
 
-const caseStudies = [
-  {
-    title: "Dental Clinic AI Receptionist",
-    category: "AI Automation",
-    role: "AI System Architecture & Automation Development",
-    problem: "The clinic was missing patient inquiries outside business hours and during busy treatment periods, resulting in lost appointment opportunities and increased pressure on reception staff.",
-    solution: "Implemented a fully managed AI Voice Receptionist integrated with the clinic website, phone number and Google Calendar to automate patient communication, appointment management and captures patient information automatically.",
-    results: [
-      { metric: "24/7", label: "Patient Inquiry Coverage" },
-      { metric: "Instant", label: "Appointment Booking & Availability Checks" },
-      { metric: "80%+", label: "Reduction in Manual Scheduling Tasks & reception workload" },
-    ],
-  },
-  {
-    title: "HVAC Service Automation",
-    category: "AI Automation",
-    role: "Automation architecture & AI system design",
-    problem: "Manual lead handling causing 40% of inquiries to fall through the cracks.",
-    solution: "Implemented automated lead capture, qualification, and follow-up system integrated with their CRM.",
-    results: [
-      { metric: "95%", label: "Lead Response Rate" },
-      { metric: "3x", label: "Booking Increase" },
-      { metric: "25hrs", label: "Saved Weekly" },
-    ],
-  },
-  {
-    title: "Plumbing Company SEO Overhaul",
-    category: "SEO Strategy",
-    role: "Automation architecture & AI system design",
-    problem: "Zero online visibility in a competitive local market.",
-    solution: "Complete local SEO strategy including Google Business optimization, content system, and technical improvements.",
-    results: [
-      { metric: "#1", label: "Google Rankings" },
-      { metric: "400%", label: "Organic Traffic" },
-      { metric: "2x", label: "Monthly Leads" },
-    ],
-  },
-  {
-    title: "Fitness Studio AI Integration",
-    category: "AI Consulting",
-    role: "Automation architecture & AI system design",
-    problem: "Staff overwhelmed with scheduling, reminders, and member communication.",
-    solution: "AI-powered member communication system with smart scheduling and automated retention campaigns.",
-    results: [
-      { metric: "60%", label: "Admin Time Saved" },
-      { metric: "35%", label: "Member Retention" },
-      { metric: "0", label: "Missed Appointments" },
-    ],
-  },
-];
+function FeaturedCardVisual({ theme }: { theme: string }) {
+  if (theme === "voice") {
+    return (
+      <svg viewBox="0 0 320 180" className="w-full h-full object-cover" aria-hidden="true">
+        <defs>
+          <linearGradient id="fv1" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#0284C7" />
+          </linearGradient>
+        </defs>
+        <rect width="320" height="180" fill="url(#fv1)" />
+        <circle cx="240" cy="40" r="90" fill="#7DD3FC" opacity="0.25" />
+        <rect x="115" y="18" width="90" height="150" rx="16" fill="#0B192C" stroke="#7DD3FC" strokeOpacity="0.4" strokeWidth="2" />
+        <circle cx="160" cy="76" r="22" fill="#00A3FF" opacity="0.25" />
+        <circle cx="160" cy="76" r="14" fill="#00A3FF" />
+        <rect x="135" y="112" width="50" height="6" rx="3" fill="#94A3B8" opacity="0.6" />
+        <rect x="142" y="124" width="36" height="5" rx="2.5" fill="#64748B" opacity="0.5" />
+      </svg>
+    );
+  }
+  if (theme === "content") {
+    return (
+      <svg viewBox="0 0 320 180" className="w-full h-full object-cover" aria-hidden="true">
+        <defs>
+          <linearGradient id="fv2" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#030712" />
+            <stop offset="100%" stopColor="#0C4A6E" />
+          </linearGradient>
+        </defs>
+        <rect width="320" height="180" fill="url(#fv2)" />
+        <path d="M0 120 Q80 60 160 110 T320 90 L320 180 L0 180 Z" fill="#00A3FF" opacity="0.25" />
+        <path d="M0 135 Q95 75 180 120 T320 105" stroke="#38BDF8" strokeWidth="2" fill="none" opacity="0.85" />
+        <path d="M0 148 Q105 90 190 132 T320 118" stroke="#00A3FF" strokeWidth="1.5" fill="none" opacity="0.65" />
+        <path d="M0 110 Q75 50 155 95 T320 78" stroke="#7DD3FC" strokeWidth="1.5" fill="none" opacity="0.45" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 320 180" className="w-full h-full object-cover" aria-hidden="true">
+      <defs>
+        <linearGradient id="fv3" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#E2E8F0" />
+          <stop offset="100%" stopColor="#CBD5E1" />
+        </linearGradient>
+      </defs>
+      <rect width="320" height="180" fill="url(#fv3)" />
+      <rect x="65" y="42" width="190" height="106" rx="10" fill="#0F172A" />
+      <rect x="73" y="50" width="174" height="88" rx="4" fill="#0B192C" />
+      <circle cx="160" cy="94" r="24" fill="#00A3FF" opacity="0.22" />
+      <circle cx="160" cy="94" r="10" fill="#38BDF8" />
+      <path d="M40 150 L280 150 L292 162 L28 162 Z" fill="#94A3B8" />
+    </svg>
+  );
+}
 
 export function Work() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [activeTab, setActiveTab] = useState<"projects" | "cases">("projects");
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="work" className="py-24 md:py-32 bg-secondary/30">
-      <div className="container mx-auto px-6">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            ref={ref}
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-            className="text-center mb-12"
-          >
-            <span className="text-sm font-medium text-primary uppercase tracking-wider">
-              Work
-            </span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mt-4 mb-6">
-              Real Results, Real Businesses
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
-              Case studies from service businesses that transformed their operations and growth.
-            </p>
-
-            <div className="inline-flex rounded-xl bg-muted p-1.5 gap-1">
-              <button
-                onClick={() => setActiveTab("projects")}
-                className={`relative px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
-                  activeTab === "projects"
-                    ? "bg-primary text-primary-foreground shadow-md"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                Projects
-              </button>
-              <button
-                onClick={() => setActiveTab("cases")}
-                className={`relative px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-300 ${
-                  activeTab === "cases"
-                    ? "bg-primary text-primary-foreground shadow-md"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                Case Studies
-              </button>
+    <section
+      id="portfolio"
+      className="py-14 md:py-20 bg-background scroll-mt-24"
+    >
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        {/* Featured Projects Preview Row ("Projects That Inspire") */}
+        <motion.div
+          ref={ref}
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+          className="grid lg:grid-cols-[0.3fr_0.7fr] gap-8 lg:gap-10 items-center"
+        >
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                Featured Projects
+              </span>
+              <span className="h-[2px] w-7 rounded-full bg-[#00A3FF]" />
             </div>
-          </motion.div>
+            <h2 className="font-heading text-3xl sm:text-4xl font-semibold text-foreground leading-[1.1] mb-3">
+              Projects
+              <br />
+              That <span className="italic text-[#00A3FF]">Inspire</span>
+            </h2>
+            <p className="font-body text-sm sm:text-base text-muted-foreground leading-relaxed mb-6">
+              Real-world solutions.
+              <br />
+              Measurable impact.
+            </p>
+            <Link
+              to="/portfolio"
+              className="group inline-flex items-center gap-3 rounded-full border border-[#E3EEF8] dark:border-border bg-card pl-5 pr-2 py-1.5 text-sm font-medium text-foreground shadow-soft hover:border-[#00A3FF]/40 hover:shadow-elevated transition-all duration-300"
+            >
+              <span>View All Projects</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#00A3FF]/30 text-[#00A3FF] group-hover:bg-[#00A3FF] group-hover:text-white transition-colors">
+                <ArrowRight size={14} />
+              </span>
+            </Link>
+          </div>
 
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-          >
-            {activeTab === "projects" ? (
-              <div className="space-y-6">
-                {projects.map((project, index) => (
-                  <motion.div
-                    key={project.num}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
-                    className="bg-card rounded-2xl p-8 md:p-10 shadow-soft hover:shadow-elevated transition-all duration-300 border-t-[3px] border-t-primary"
-                  >
-                    {/* Header */}
-                    <div className="flex items-start justify-between mb-6">
-                      <div className="flex items-center gap-4">
-                        <span className="text-2xl font-heading font-bold text-primary bg-primary/10 w-12 h-12 rounded-xl flex items-center justify-center">
-                          {project.num}
-                        </span>
-                        <h3 className="text-xl md:text-2xl font-heading text-foreground">
-                          {project.title}
-                        </h3>
-                      </div>
-                      <ArrowUpRight className="w-5 h-5 text-muted-foreground shrink-0 mt-1" />
-                    </div>
-
-                    {/* Workflow cover image */}
-                    {project.workflowImage && (
-                      <div className="mb-6 rounded-xl border border-primary/20 bg-secondary/40 overflow-hidden">
-                        <img
-                          src={project.workflowImage}
-                          alt={`${project.title} n8n workflow screenshot`}
-                          loading="lazy"
-                          className="w-full h-auto object-contain"
-                        />
-                      </div>
-                    )}
-
-
-                    {/* Problem & Solution */}
-                    <div className="grid md:grid-cols-2 gap-6 mb-6">
-                      <div>
-                        <h4 className="text-sm font-medium text-primary mb-2">Problem</h4>
-                        <p className="text-sm text-muted-foreground font-body">{project.problem}</p>
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-medium text-primary mb-2">Solution</h4>
-                        <p className="text-sm text-muted-foreground font-body">{project.solution}</p>
-                      </div>
-                    </div>
-
-                    {/* Workflow & Impact */}
-                    <div className="grid md:grid-cols-2 gap-6 mb-6">
-                      <div>
-                        <h4 className="text-sm font-medium text-primary mb-3">Workflow Overview</h4>
-                        <ol className="space-y-2">
-                          {project.workflow.map((step, i) => (
-                            <li key={i} className="flex items-start gap-2.5 text-sm text-muted-foreground font-body">
-                              <span className="text-xs font-bold text-primary bg-primary/10 w-5 h-5 rounded-full flex items-center justify-center shrink-0 mt-0.5">
-                                {i + 1}
-                              </span>
-                              {step}
-                            </li>
-                          ))}
-                        </ol>
-                      </div>
-                      <div>
-                        <h4 className="text-sm font-medium text-primary mb-3">Expected Impact</h4>
-                        <ul className="space-y-2">
-                          {project.impact.map((item, i) => (
-                            <li key={i} className="flex items-center gap-2.5 text-sm text-muted-foreground font-body">
-                              <Check className="w-4 h-4 text-primary shrink-0" />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-
-                    {/* Tools */}
+          <div className="grid sm:grid-cols-3 gap-5">
+            {featuredProjects.map((item, idx) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.45, delay: 0.08 * idx }}
+              >
+                <Link
+                  to="/portfolio"
+                  className="group block bg-card rounded-[20px] overflow-hidden border border-[#E3EEF8] dark:border-white/[0.08] shadow-soft"
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden">
+                    <FeaturedCardVisual theme={item.theme} />
+                  </div>
+                  <div className="p-4 sm:p-5 flex items-center justify-between gap-3">
                     <div>
-                      <h4 className="text-sm font-medium text-primary mb-3">Tools Used</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {project.tools.map((tool) => (
-                          <span
-                            key={tool}
-                            className="text-xs font-medium px-3 py-1.5 rounded-full border border-primary/30 text-primary bg-primary/5"
-                          >
-                            {tool}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            ) : (
-              <div className="space-y-8">
-                {caseStudies.map((project, index) => (
-                  <motion.div
-                    key={project.title}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.5, delay: 0.1 + index * 0.15 }}
-                    className="bg-card rounded-2xl overflow-hidden shadow-soft hover:shadow-elevated transition-all duration-300"
-                  >
-                    <div className="p-8 md:p-10">
-                      <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                        <span className="text-sm font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
-                          {project.category}
-                        </span>
-                        <ArrowUpRight className="w-5 h-5 text-muted-foreground" />
-                      </div>
-                      <p className="text-xs text-muted-foreground mb-4">
-                        <span className="font-medium">My role:</span> {project.role}
-                      </p>
-                      <h3 className="text-2xl md:text-3xl font-heading text-foreground mb-6">
-                        {project.title}
+                      <h3 className="font-body text-sm sm:text-[15px] font-bold text-foreground">
+                        {item.title}
                       </h3>
-                      <div className="grid md:grid-cols-3 gap-6 mb-8">
-                        <div>
-                          <h4 className="text-sm font-medium text-primary mb-2">Problem</h4>
-                          <p className="text-muted-foreground font-body text-sm">{project.problem}</p>
-                        </div>
-                        <div>
-                          <h4 className="text-sm font-medium text-primary mb-2">Solution</h4>
-                          <p className="text-muted-foreground font-body text-sm">{project.solution}</p>
-                        </div>
-                        <div>
-                          <h4 className="text-sm font-medium text-primary mb-2">Results</h4>
-                          <div className="space-y-2">
-                            {project.results.map((result) => (
-                              <div key={result.label} className="flex items-center gap-2">
-                                <span className="text-lg font-heading text-foreground">{result.metric}</span>
-                                <span className="text-xs text-muted-foreground">{result.label}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
+                      <p className="font-body text-xs text-muted-foreground mt-0.5">
+                        {item.subtitle}
+                      </p>
                     </div>
-                  </motion.div>
-                ))}
-              </div>
-            )}
-          </motion.div>
-        </div>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#00A3FF]/30 text-[#00A3FF] group-hover:bg-[#00A3FF] group-hover:text-white transition-colors">
+                      <ArrowRight size={14} />
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
-
     </section>
   );
 }
