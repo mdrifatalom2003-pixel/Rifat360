@@ -1,63 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Instrument+Serif:ital@0;1&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
 /* Premium Consultant Design System */
 
 @layer base {
   :root {
     /* Light mode */
-    --background: 220 20% 97%;
-    --foreground: 220 20% 10%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
+    --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 202 100% 45%;
+    --primary: 202 100% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 220 20% 20%;
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 0 0% 15%;
 
-    --muted: 220 15% 92%;
-    --muted-foreground: 220 10% 45%;
+    --muted: 210 25% 96%;
+    --muted-foreground: 215 15% 42%;
 
-    --accent: 202 100% 45%;
+    --accent: 202 100% 50%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 85%;
-    --input: 220 15% 85%;
-    --ring: 202 100% 45%;
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 202 100% 50%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    --gradient-hero: linear-gradient(135deg, hsl(220 20% 20%) 0%, hsl(202 100% 35%) 50%, hsl(202 100% 50%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(220 20% 97%) 0%, hsl(0 0% 100%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(220 15% 96%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 10%) 0%, hsl(202 100% 42%) 50%, hsl(202 100% 50%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(210 40% 98%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 35% 98%) 100%);
 
     --shadow-soft: 0 4px 24px -4px hsl(202 100% 50% / 0.08);
-    --shadow-elevated: 0 12px 40px -8px hsl(202 100% 50% / 0.12);
-    --shadow-glow: 0 0 60px hsl(202 100% 50% / 0.15);
+    --shadow-elevated: 0 12px 40px -8px hsl(202 100% 50% / 0.14);
+    --shadow-glow: 0 0 40px hsl(202 100% 50% / 0.16);
 
-    --font-heading: 'Instrument Serif', Georgia, serif;
-    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 220 20% 20%;
-    --sidebar-primary: 202 100% 45%;
+    --sidebar-foreground: 0 0% 15%;
+    --sidebar-primary: 202 100% 50%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 15% 92%;
-    --sidebar-accent-foreground: 220 20% 20%;
-    --sidebar-border: 220 15% 85%;
-    --sidebar-ring: 202 100% 45%;
+    --sidebar-accent: 210 30% 96%;
+    --sidebar-accent-foreground: 0 0% 15%;
+    --sidebar-border: 214 20% 90%;
+    --sidebar-ring: 202 100% 50%;
   }
 
   .dark {
@@ -137,9 +137,22 @@
   }
 }
 
+/* Card hover effects (light & dark) */
+.bg-card {
+  border-width: 2px;
+  border-color: #C2DBF2;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.bg-card:hover {
+  border-color: hsla(202, 100%, 50%, 0.55);
+  box-shadow: 0 12px 32px -8px hsla(202, 100%, 50%, 0.14), 0 0 20px hsla(202, 100%, 50%, 0.08);
+  transform: translateY(-3px);
+}
+
 /* Dark mode card hover effects */
 .dark .bg-card {
-  border: 1px solid hsla(0, 0%, 100%, 0.08);
+  border: 2px solid hsla(0, 0%, 100%, 0.16);
   transition: border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease, background-image 0.4s ease, transform 0.4s ease;
 }
 
